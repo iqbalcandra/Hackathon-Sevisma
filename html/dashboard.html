@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - SAS</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">SAS</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="dashboard.html" class="active">Dashboard</a></li>
+      <li><a href="foto.html">Foto</a></li>
+      <li><a href="gps.html">GPS</a></li>
+      <li><a href="prediction.html">Prediction</a></li>
+    </ul>
+  </nav>
+
+  <!-- Konten -->
+  <section class="content">
+    <h2>📊 Dashboard Absensi</h2>
+
+    <!-- Tabel Absensi -->
+    <table class="absensi-table">
+      <thead>
+        <tr>
+          <th>Nama</th>
+          <th>Tanggal</th>
+          <th>Jam Masuk</th>
+          <th>Jam Keluar</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Satpam A</td>
+          <td>20 Agustus 2025</td>
+          <td>07:00</td>
+          <td>15:00</td>
+          <td style="color: green;">Hadir</td>
+        </tr>
+        <tr>
+          <td>Satpam B</td>
+          <td>20 Agustus 2025</td>
+          <td>07:15</td>
+          <td>-</td>
+          <td style="color: orange;">Terlambat</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Grafik Kehadiran -->
+    <canvas id="attendanceChart" width="400" height="200"></canvas>
+  </section>
+
+  <script>
+    const ctx = document.getElementById('attendanceChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'],
+        datasets: [{
+          label: 'Jumlah Kehadiran',
+          data: [10, 9, 8, 10, 7],
+          backgroundColor: '#ffd700'
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: { beginAtZero: true }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scan QR Absensi</title>
+  <link rel="stylesheet" href="../css/scan.css">
+  <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+</head>
+<body>
+  <h1>Scan QR untuk Absensi</h1>
+  <div id="reader"></div>
+  <p id="result">Silakan arahkan kamera ke QR Code</p>
+
+  <script>
+    function onScanSuccess(decodedText, decodedResult) {
+      document.getElementById("result").innerText = 
+        `QR Terbaca: ${decodedText}`;
+
+      // Kirim ke backend (contoh simulasi)
+      fetch("http://localhost:3000/absensi", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ qr: decodedText, waktu: new Date() })
+      })
+      .then(res => res.json())
+      .then(data => {
+        alert("Absensi berhasil disimpan!");
+      })
+      .catch(err => console.error("Error:", err));
+    }
+
+    let html5QrcodeScanner = new Html5QrcodeScanner(
+      "reader", { fps: 10, qrbox: 250 });
+    html5QrcodeScanner.render(onScanSuccess);
+  </script>
+</body>
+</html>
